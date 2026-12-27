@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "tulia-lang",
   "license": "MIT",
+  "icon": "icons/tulia-icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/tulia-lang/tulia-lsp"
