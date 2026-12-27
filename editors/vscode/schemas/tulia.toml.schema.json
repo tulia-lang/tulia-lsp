@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tulia-lang.org/schemas/tulia.toml.schema.json",
+  "title": "Tulia Package Manifest (tulia.toml)",
+  "description": "Configuration schema for a Tulia project manifest (tulia.toml).",
+  "type": "object",
+  "required": ["package"],
+  "additionalProperties": false,
+  "properties": {
+    "package": {
+      "type": "object",
+      "description": "Package metadata and entry point.",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Package name (required)."
+        },
+        "edition": {
+          "type": "string",
+          "description": "Tulia language edition."
+        },
+        "entry": {
+          "type": "string",
+          "description": "Entry file or directory for `tulia run`, `build`, and `check` (defaults to `src` if present, else the manifest directory)."
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Additional module search roots.",
+      "additionalProperties": false,
+      "properties": {
+        "roots": {
+          "type": "array",
+          "description": "Directories searched for local modules.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "description": "Incremental build cache settings.",
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "type": "string",
+          "description": "Cache directory path (relative to tulia.toml)."
+        },
+        "limit": {
+          "type": "string",
+          "pattern": "^[0-9]+[KkMmGgTt]?$",
+          "description": "Maximum cache size (e.g. \"512M\", \"1G\", \"2G\")."
+        }
+      }
+    },
+    "build": {
+      "$ref": "#/definitions/buildSettings",
+      "description": "Default build settings applied below profile overrides and CLI flags."
+    },
+    "profile": {
+      "type": "object",
+      "description": "Named build profiles (`dev`, `release`, or custom profiles).",
+      "additionalProperties": {
+        "$ref": "#/definitions/profileSettings"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Package dependencies mapping dependency name to path or version specification.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "buildSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target-cpu": {
+          "type": "string",
+          "description": "LLVM target CPU name (e.g. \"native\", \"generic\", \"x86-64-v3\")."
+        },
+        "opt-level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Optimization level (0, 1, 2, or 3)."
+        },
+        "trace": {
+          "type": "string",
+          "enum": ["none", "names", "lines"],
+          "description": "Stack-trace detail level (\"none\", \"names\", or \"lines\")."
+        },
+        "overflow-checks": {
+          "type": "boolean",
+          "description": "Enable or disable runtime integer overflow checks."
+        },
+        "frame-pointers": {
+          "type": "boolean",
+          "description": "Keep frame pointers for profiling and debugging."
+        }
+      }
+    },
+    "profileSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inherits": {
+          "type": "string",
+          "description": "Name of another profile (such as \"dev\" or \"release\") to inherit settings from."
+        },
+        "target-cpu": {
+          "type": "string",
+          "description": "LLVM target CPU name (e.g. \"native\", \"generic\", \"x86-64-v3\")."
+        },
+        "opt-level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Optimization level (0, 1, 2, or 3)."
+        },
+        "trace": {
+          "type": "string",
+          "enum": ["none", "names", "lines"],
+          "description": "Stack-trace detail level (\"none\", \"names\", or \"lines\")."
+        },
+        "overflow-checks": {
+          "type": "boolean",
+          "description": "Enable or disable runtime integer overflow checks."
+        },
+        "frame-pointers": {
+          "type": "boolean",
+          "description": "Keep frame pointers for profiling and debugging."
+        }
+      }
+    }
+  }
+}

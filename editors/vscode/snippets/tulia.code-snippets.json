@@ -1,0 +1,147 @@
+{
+  "Function": {
+    "prefix": "fun",
+    "body": [
+      "fun ${1:name}(${2:params}) -> ${3:i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a Tulia function"
+  },
+  "Public Function": {
+    "prefix": "pfun",
+    "body": [
+      "pub fun ${1:name}(${2:params}) -> ${3:i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a public Tulia function"
+  },
+  "Method": {
+    "prefix": "method",
+    "body": [
+      "pub fun ${1:name}(self: *${2:mut }Self${3:, args}) -> ${4:i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a struct/enum method"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "pub struct ${1:Name} {",
+      "\tpub ${2:field}: ${3:i64};",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a Tulia struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "pub enum ${1:Name} {",
+      "\t${2:VariantA},",
+      "\t${3:VariantB}(${4:i64}),",
+      "}"
+    ],
+    "description": "Define a Tulia enum"
+  },
+  "Interface": {
+    "prefix": "iface",
+    "body": [
+      "pub interface ${1:Name} {",
+      "\tfun ${2:method}(self: *Self) -> ${3:i64};",
+      "}"
+    ],
+    "description": "Define a Tulia interface"
+  },
+  "Fits Implementation": {
+    "prefix": "fits",
+    "body": [
+      "fits ${1:Interface} for ${2:Type} {",
+      "\tfun ${3:method}(self: *Self) -> ${4:i64} {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Implement an interface for a type with `fits`"
+  },
+  "Test Function": {
+    "prefix": "test",
+    "body": [
+      "@[test]",
+      "fun test_${1:name}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a @[test] function"
+  },
+  "Trapping Test Function": {
+    "prefix": "traptest",
+    "body": [
+      "@[test]",
+      "@[traps(\"${1:RT0001}\")]",
+      "fun test_${2:name}() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a @[test] @[traps(...)] function"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:Pattern} => ${3:result},",
+      "\t_ => $0",
+      "}"
+    ],
+    "description": "Match expression"
+  },
+  "Select Expression": {
+    "prefix": "select",
+    "body": [
+      "select {",
+      "\tconst ${1:msg} <- ${2:ch} {",
+      "\t\t$0",
+      "\t}",
+      "\t_ {",
+      "\t}",
+      "}"
+    ],
+    "description": "Channel select expression"
+  },
+  "Region Block": {
+    "prefix": "region",
+    "body": [
+      "region ${1:r} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Scoped memory region block"
+  },
+  "Coroutine Spawn": {
+    "prefix": "cor",
+    "body": [
+      "const ${1:task} = cor ${2:work}();"
+    ],
+    "description": "Spawn a coroutine task"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:cond} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "For-Range / Channel Loop": {
+    "prefix": "forr",
+    "body": [
+      "for ${1:x} <- ${2:0..n} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "For-in range or channel loop (`for x <- ...`)"
+  }
+}

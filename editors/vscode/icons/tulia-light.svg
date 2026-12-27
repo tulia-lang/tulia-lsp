@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Relaxed, warm, sharp geometric bird (swallow/swift) for light themes -->
+  <!-- Far wing (deep warm espresso) -->
+  <polygon points="15,14 25,5 20,15" fill="#44403C"/>
+  <!-- Swept tail chevron -->
+  <polygon points="10,20 3,27 11,23 8,28 16,21" fill="#B45309"/>
+  <!-- Main gliding body -->
+  <polygon points="8,19 20,11 26,12 19,19 13,22" fill="#D97706"/>
+  <!-- Foreground sharp wing (warm amber) -->
+  <polygon points="12,17 4,8 17,14" fill="#EA580C"/>
+  <!-- Poised beak -->
+  <polygon points="25,11.5 30,12.5 24.5,14" fill="#292524"/>
+  <!-- Subtle eye highlight -->
+  <circle cx="23.2" cy="12.6" r="0.9" fill="#FFFBEB"/>
+</svg>

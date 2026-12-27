@@ -1,0 +1,71 @@
+/// @file
+/// @brief Representative Tulia showcase for syntax highlighting previews.
+import std.io;
+import std.sync as sync;
+
+/* Outer block comment
+   /* Nested block comment with "quotes" and 0z1A9z */
+   still in outer comment */
+
+/**
+ * Computes a weighted score for a `Point` inside a region.
+ * @param p Input point.
+ * @return Scaled 192-bit integer.
+ */
+@[inline]
+pub struct Point![T] {
+    pub x: T;
+    pub y: T;
+
+    pub fun norm2(self: *Self) -> i192 {
+        return (self.x as i192) ** 2 + (self.y as i192) ** 2;
+    }
+
+    op borrow(self: *Self) -> *T {
+        return self.x.&;
+    }
+}
+
+pub enum Outcome![T, E] {
+    Ready(T),
+    Failed(E),
+}
+
+@[coroutines(any)]
+pub fun worker(ch: *Chan![i64], timeout_ms: u64) -> Option![String] {
+    region r(cap: 4096) {
+        const base62: u256 = 0z1A9z_FF;
+        const raw = r##"raw "string" with #"delimiters"#"##;
+        const bytes = b"\x7FELF\0";
+        var total: i64 = 0;
+
+        for i <- (0..10).by(2) {
+            total += i;
+        } then {
+            println(f"done: {total:04x}, nested={f"inner {Point.{ x: 1, y: 2 }.x}"}");
+        } finally {
+            const pair = (10, (20, 30));
+            const leaf = pair.1.0;
+            assert(leaf == 20);
+        }
+
+        select {
+            const msg <- ch {
+                return Some(String.from_str@(region: r)(raw));
+            }
+            after timeout_ms {
+                return None;
+            }
+        }
+    }
+}
+
+@[test]
+@[traps("RT0013")]
+fun test_contextual_identifiers() {
+    const select = 1;
+    const after = 2;
+    const from = 3;
+    const borrow = select + after + from;
+    assert(borrow == 6);
+}

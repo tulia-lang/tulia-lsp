@@ -1,0 +1,28 @@
+// Edge cases for automated TextMate scope assertions
+/* outer /* inner */ still_outer */ const after_comment = 1;
+const hex = 0xDEAD_BEEF;
+const bin = 0b1010_0101;
+const oct = 0o755;
+const b62 = 0z1A9z;
+const flt = 1_000.25e-3;
+const rng = 0..10;
+const tup = t.0.1;
+const wide: i192 = 0;
+const uwide: u256 = 1;
+const raw = r##"hello "# world"##;
+const fstr = f"a {{lit}} {f"b {x:04x}"} {Point.{ x: 1 }.x}";
+const ptr = val.&mut;
+@[coroutines(any)]
+fun f() {
+    const select = 1;
+    const after = 2;
+    const extern = 3;
+    select {
+        const v <- ch {
+            _ = v;
+        }
+        after 100 {
+            return;
+        }
+    }
+}

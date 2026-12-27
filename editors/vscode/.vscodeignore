@@ -1,0 +1,7 @@
+node_modules/**
+test/**
+src/**
+*.vsix
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.gitignore
