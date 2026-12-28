@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://tulia-lang.org/schemas/tulia.toml.schema.json",
+  "$id": "https://raw.githubusercontent.com/tulia-lang/tulia-lsp/main/editors/vscode/schemas/tulia.toml.schema.json",
   "title": "Tulia Package Manifest (tulia.toml)",
   "description": "Configuration schema for a Tulia project manifest (tulia.toml).",
   "type": "object",
