@@ -78,10 +78,10 @@
     "package": "node src/build-grammar.mjs && pnpm exec vsce package --no-dependencies"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.2.2",
+    "@vscode/vsce": "^4.1.1",
     "ajv": "^8.21.0",
     "playwright": "^1.50.0",
-    "shiki": "^3.2.0",
+    "shiki": "^4.8.2",
     "smol-toml": "^1.9.1",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.2.0"
