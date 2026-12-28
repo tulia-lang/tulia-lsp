@@ -375,7 +375,7 @@ const grammar = {
           }
         },
         {
-          comment: "Contextual `after <expr> {` arm inside select (Phase 07)",
+          comment: "Contextual `after <expr> {` arm inside select",
           match: "(?<=^|\\s)(after)(?=\\s+[^=;,}\\)]+\\{)",
           captures: {
             1: { name: "keyword.control.tulia" }
