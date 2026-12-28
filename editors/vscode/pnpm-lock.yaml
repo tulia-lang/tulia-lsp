@@ -11,12 +11,18 @@ importers:
       '@vscode/vsce':
         specifier: ^3.2.2
         version: 3.9.2(supports-color@7.2.0)
+      ajv:
+        specifier: ^8.21.0
+        version: 8.21.0
       playwright:
         specifier: ^1.50.0
         version: 1.66.1
       shiki:
         specifier: ^3.2.0
         version: 3.23.0
+      smol-toml:
+        specifier: ^1.9.1
+        version: 1.9.1
       vscode-oniguruma:
         specifier: ^2.0.1
         version: 2.0.1
@@ -1057,6 +1063,10 @@ packages:
   slice-ansi@4.0.0:
     resolution: {integrity: sha512-qMCMfhY040cVHT43K9BFygqYbUPFZKHOg7K73mtTWJRb8pyP3fzf4Ixd5SzdEJQ6MRUg/WBnOLxghZtKKurENQ==}
     engines: {node: '>=10'}
+
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
@@ -2473,6 +2483,8 @@ snapshots:
       ansi-styles: 4.3.0
       astral-regex: 2.0.0
       is-fullwidth-code-point: 3.0.0
+
+  smol-toml@1.9.1: {}
 
   space-separated-tokens@2.0.2: {}
 

@@ -1,0 +1,21 @@
+# The programs that the checks need, each in one version, and the checks themselves.
+# `mise install` fetches the first, and `mise run ci` runs all of the second.
+
+[tools]
+node = "26"
+pnpm = "12.31.0"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+"npm:markdownlint-cli2" = "0.25.0"
+
+[tasks."check:files"]
+description = "Look for mistakes in scripts, workflows and Markdown"
+run = [
+  "shellcheck scripts/*.sh editors/vscode/test/*.sh",
+  "actionlint",
+  "markdownlint-cli2 '*.md' 'docs/**/*.md'",
+]
+
+[tasks.ci]
+description = "Run everything that GitHub runs"
+run = [{ task = "check:files" }, "mise --cd editors/vscode run ci"]
