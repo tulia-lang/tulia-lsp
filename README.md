@@ -2,7 +2,7 @@
 
 Editor support and language tooling for the [Tulia](https://github.com/tulia-lang/Tulia) programming language (`.tul`).
 
-**There is no language server yet.** Today this repository has an extension for VS Code and editors like it: colours, snippets and icons. Going to a definition, errors while you type, and completion come later, and will be here.
+**There is no language server yet.** Today this repository has an extension for VS Code and editors like it: colours, snippets and icons. With [Even Better TOML](https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml) beside it, it also completes and checks `tulia.toml`. Going to a definition, errors while you type, and completion come later, and will be here.
 
 ## Layout
 

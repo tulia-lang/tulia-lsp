@@ -11,6 +11,13 @@ const schema = JSON.parse(readFileSync(resolve(import.meta.dirname, "../schemas/
 // `strict` also refuses a misspelled keyword of the schema itself
 const validate = new Ajv({ strict: true, allErrors: true }).compile(schema);
 
+// VS Code itself knows no TOML. The extensions that do, such as Even Better TOML, look for
+// `tomlValidation`, and only take a whole address, not a file of our package
+const { contributes } = JSON.parse(readFileSync(resolve(import.meta.dirname, "../package.json"), "utf8"));
+const address = "https://raw.githubusercontent.com/tulia-lang/tulia-lsp/main/editors/vscode/schemas/tulia.toml.schema.json";
+assert.deepEqual(contributes.tomlValidation, [{ fileMatch: "tulia.toml", url: address }]);
+assert.equal(schema.$id, address, "the schema gives another address than package.json");
+
 function accepts(toml, where) {
   assert.ok(validate(parse(toml)), `${where} is right, but the schema refuses it: ${JSON.stringify(validate.errors)}`);
 }

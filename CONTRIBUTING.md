@@ -29,6 +29,7 @@ The extension is in `editors/vscode`, and the commands below are for that folder
 | The version of Tulia that all this is for | `TULIA_VERSION`, at the top of the repository |
 
 - **Never edit `syntaxes/tulia.tmLanguage.json`.** It is generated.
+- **The schema of `tulia.toml` is read from `main` on GitHub**, not from the installed extension. So a change of it reaches everybody at once, and must still accept what the last release of Tulia accepts.
 - **Scopes have tests** in `test/tokens.mjs`. `test/fixtures/showcase.scopes.txt` lists all of one example. When it changes on purpose, run `pnpm test --update` and read the difference.
 - `pnpm run preview` makes pictures in a dark and a light theme, in `test/out/`. It needs a browser: `pnpm exec playwright install chromium`.
 - To try your change, run `mise run check:extension` and install `build/tulia.vsix` with "Install from VSIX" in the editor. Pull requests have that file below their checks on GitHub.

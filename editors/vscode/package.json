@@ -64,10 +64,10 @@
         "path": "./snippets/tulia.code-snippets.json"
       }
     ],
-    "jsonValidation": [
+    "tomlValidation": [
       {
         "fileMatch": "tulia.toml",
-        "url": "./schemas/tulia.toml.schema.json"
+        "url": "https://raw.githubusercontent.com/tulia-lang/tulia-lsp/main/editors/vscode/schemas/tulia.toml.schema.json"
       }
     ]
   },
