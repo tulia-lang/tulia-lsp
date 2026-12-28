@@ -1,0 +1,37 @@
+# The checks of the extension. This folder needs nothing around it but TULIA_VERSION and
+# scripts/get-tulia.sh, so it can move to a repository of its own.
+
+[tools]
+node = "26"
+pnpm = "12.31.0"
+
+[tasks.install]
+description = "Fetch the packages that pnpm-lock.yaml names"
+run = "pnpm install --frozen-lockfile"
+
+[tasks."check:extension"]
+description = "Check the generated grammar, tokens, snippets, settings and the package"
+depends = ["install"]
+run = [
+  "test/generated.sh",
+  "node test/tokens.mjs",
+  "node test/settings.mjs",
+  "node test/versions.mjs",
+  "node test/package.mjs",
+]
+
+[tasks."check:tulia"]
+description = "Compare words and manifests with those of Tulia, and read all its programs"
+depends = ["install"]
+run = '''
+set -e
+TULIA_REPO="$(../../scripts/get-tulia.sh)"
+export TULIA_REPO
+node test/sync-check.mjs
+node test/tulia-files.mjs
+node test/schema.mjs
+'''
+
+[tasks.ci]
+description = "Run all checks of the extension"
+run = [{ task = "check:extension" }, { task = "check:tulia" }]

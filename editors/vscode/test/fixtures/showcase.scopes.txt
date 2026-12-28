@@ -1,0 +1,563 @@
+/// @file
+    "///"  comment.line.documentation.tulia punctuation.definition.comment.tulia
+    " "  comment.line.documentation.tulia
+    "@file"  comment.line.documentation.tulia storage.type.class.doxygen.tulia
+/// @brief Representative Tulia showcase for syntax highlighting previews.
+    "///"  comment.line.documentation.tulia punctuation.definition.comment.tulia
+    " "  comment.line.documentation.tulia
+    "@brief"  comment.line.documentation.tulia storage.type.class.doxygen.tulia
+    " Representative Tulia showcase for syntax highlighting previews."  comment.line.documentation.tulia
+import std.io;
+    "import"  keyword.control.import.tulia
+    " "
+    "std.io"  entity.name.namespace.tulia
+    ";"  punctuation.semi.tulia
+import std.sync as sync;
+    "import"  keyword.control.import.tulia
+    " "
+    "std.sync"  entity.name.namespace.tulia
+    " "
+    "as"  keyword.declaration.tulia
+    " sync"
+    ";"  punctuation.semi.tulia
+
+    ""
+/* Outer block comment
+    "/*"  comment.block.tulia punctuation.definition.comment.begin.tulia
+    " Outer block comment"  comment.block.tulia
+   /* Nested block comment with "quotes" and 0z1A9z */
+    "   "  comment.block.tulia
+    "/*"  comment.block.tulia comment.block.tulia punctuation.definition.comment.begin.tulia
+    " Nested block comment with \"quotes\" and 0z1A9z "  comment.block.tulia comment.block.tulia
+    "*/"  comment.block.tulia comment.block.tulia punctuation.definition.comment.end.tulia
+   still in outer comment */
+    "   still in outer comment "  comment.block.tulia
+    "*/"  comment.block.tulia punctuation.definition.comment.end.tulia
+
+    ""
+/**
+    "/**"  comment.block.documentation.tulia punctuation.definition.comment.begin.tulia
+ * Computes a weighted score for a `Point` inside a region.
+    " * Computes a weighted score for a "  comment.block.documentation.tulia
+    "`Point`"  comment.block.documentation.tulia markup.inline.raw.tulia
+    " inside a region."  comment.block.documentation.tulia
+ * @param p Input point.
+    " * "  comment.block.documentation.tulia
+    "@param"  comment.block.documentation.tulia storage.type.class.doxygen.tulia
+    " p Input point."  comment.block.documentation.tulia
+ * @return Scaled 192-bit integer.
+    " * "  comment.block.documentation.tulia
+    "@return"  comment.block.documentation.tulia storage.type.class.doxygen.tulia
+    " Scaled 192-bit integer."  comment.block.documentation.tulia
+ */
+    " "  comment.block.documentation.tulia
+    "*/"  comment.block.documentation.tulia punctuation.definition.comment.end.tulia
+@[inline]
+    "@"  meta.attribute.tulia punctuation.definition.attribute.tulia
+    "["  meta.attribute.tulia punctuation.brackets.attribute.tulia
+    "inline"  meta.attribute.tulia entity.other.attribute-name.tulia
+    "]"  meta.attribute.tulia punctuation.brackets.attribute.tulia
+pub struct Point![T] {
+    "pub"  storage.modifier.tulia
+    " "
+    "struct"  keyword.declaration.type.tulia
+    " "
+    "Point"  entity.name.type.tulia
+    "!["  punctuation.brackets.special.tulia
+    "T"  entity.name.type.tulia
+    "]"  punctuation.brackets.square.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+    pub x: T;
+    "    "
+    "pub"  storage.modifier.tulia
+    " x"
+    ":"  punctuation.definition.label.tulia
+    " "
+    "T"  entity.name.label.tulia
+    ";"  punctuation.semi.tulia
+    pub y: T;
+    "    "
+    "pub"  storage.modifier.tulia
+    " y"
+    ":"  punctuation.definition.label.tulia
+    " "
+    "T"  entity.name.label.tulia
+    ";"  punctuation.semi.tulia
+
+    ""
+    pub fun norm2(self: *Self) -> i192 {
+    "    "
+    "pub"  storage.modifier.tulia
+    " "
+    "fun"  keyword.declaration.function.tulia
+    " "
+    "norm2"  entity.name.function.tulia
+    "("  punctuation.brackets.round.tulia
+    "self"  variable.language.self.tulia
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "*"  keyword.operator.arithmetic.tulia
+    "Self"  support.type.self.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "->"  keyword.operator.arrow.tulia
+    " "
+    "i192"  storage.type.numeric.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+        return (self.x as i192) ** 2 + (self.y as i192) ** 2;
+    "        "
+    "return"  keyword.control.tulia
+    " "
+    "("  punctuation.brackets.round.tulia
+    "self"  variable.language.self.tulia
+    "."  punctuation.accessor.tulia
+    "x "
+    "as"  keyword.declaration.tulia
+    " "
+    "i192"  storage.type.numeric.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "**"  keyword.operator.arithmetic.tulia
+    " "
+    "2"  constant.numeric.integer.decimal.tulia
+    " "
+    "+"  keyword.operator.arithmetic.tulia
+    " "
+    "("  punctuation.brackets.round.tulia
+    "self"  variable.language.self.tulia
+    "."  punctuation.accessor.tulia
+    "y "
+    "as"  keyword.declaration.tulia
+    " "
+    "i192"  storage.type.numeric.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "**"  keyword.operator.arithmetic.tulia
+    " "
+    "2"  constant.numeric.integer.decimal.tulia
+    ";"  punctuation.semi.tulia
+    }
+    "    "
+    "}"  punctuation.brackets.curly.tulia
+
+    ""
+    op borrow(self: *Self) -> *T {
+    "    "
+    "op"  keyword.declaration.function.tulia
+    " "
+    "borrow"  entity.name.function.operator.tulia
+    "("  punctuation.brackets.round.tulia
+    "self"  variable.language.self.tulia
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "*"  keyword.operator.arithmetic.tulia
+    "Self"  support.type.self.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "->"  keyword.operator.arrow.tulia
+    " "
+    "*"  keyword.operator.arithmetic.tulia
+    "T"  entity.name.type.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+        return self.x.&;
+    "        "
+    "return"  keyword.control.tulia
+    " "
+    "self"  variable.language.self.tulia
+    "."  punctuation.accessor.tulia
+    "x"
+    ".&"  keyword.operator.borrow.tulia
+    ";"  punctuation.semi.tulia
+    }
+    "    "
+    "}"  punctuation.brackets.curly.tulia
+}
+    "}"  punctuation.brackets.curly.tulia
+
+    ""
+pub enum Outcome![T, E] {
+    "pub"  storage.modifier.tulia
+    " "
+    "enum"  keyword.declaration.type.tulia
+    " "
+    "Outcome"  entity.name.type.tulia
+    "!["  punctuation.brackets.special.tulia
+    "T"  entity.name.type.tulia
+    ","  punctuation.separator.comma.tulia
+    " "
+    "E"  entity.name.type.tulia
+    "]"  punctuation.brackets.square.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+    Ready(T),
+    "    "
+    "Ready"  entity.name.type.tulia
+    "("  punctuation.brackets.round.tulia
+    "T"  entity.name.type.tulia
+    ")"  punctuation.brackets.round.tulia
+    ","  punctuation.separator.comma.tulia
+    Failed(E),
+    "    "
+    "Failed"  entity.name.type.tulia
+    "("  punctuation.brackets.round.tulia
+    "E"  entity.name.type.tulia
+    ")"  punctuation.brackets.round.tulia
+    ","  punctuation.separator.comma.tulia
+}
+    "}"  punctuation.brackets.curly.tulia
+
+    ""
+@[coroutines(any)]
+    "@"  meta.attribute.tulia punctuation.definition.attribute.tulia
+    "["  meta.attribute.tulia punctuation.brackets.attribute.tulia
+    "coroutines"  meta.attribute.tulia entity.other.attribute-name.tulia
+    "("  meta.attribute.tulia punctuation.brackets.round.tulia
+    "any"  meta.attribute.tulia entity.other.attribute-name.tulia
+    ")"  meta.attribute.tulia punctuation.brackets.round.tulia
+    "]"  meta.attribute.tulia punctuation.brackets.attribute.tulia
+pub fun worker(ch: *Chan![i64], timeout_ms: u64) -> Option![String] {
+    "pub"  storage.modifier.tulia
+    " "
+    "fun"  keyword.declaration.function.tulia
+    " "
+    "worker"  entity.name.function.tulia
+    "("  punctuation.brackets.round.tulia
+    "ch"
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "*"  keyword.operator.arithmetic.tulia
+    "Chan"  support.type.tulia
+    "!["  punctuation.brackets.special.tulia
+    "i64"  storage.type.numeric.tulia
+    "]"  punctuation.brackets.square.tulia
+    ","  punctuation.separator.comma.tulia
+    " timeout_ms"
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "u64"  storage.type.numeric.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "->"  keyword.operator.arrow.tulia
+    " "
+    "Option"  support.type.tulia
+    "!["  punctuation.brackets.special.tulia
+    "String"  support.type.tulia
+    "]"  punctuation.brackets.square.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+    region r(cap: 4096) {
+    "    "
+    "region"  keyword.control.memory.tulia
+    " "
+    "r"  variable.other.tulia
+    "("  punctuation.brackets.round.tulia
+    "cap"  keyword.other.tulia
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "4096"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+        const base62: u256 = 0z1A9z_FF;
+    "        "
+    "const"  keyword.declaration.tulia
+    " base62"
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "u256"  storage.type.numeric.tulia
+    " "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "0z1A9z_FF"  constant.numeric.integer.base62.tulia
+    ";"  punctuation.semi.tulia
+        const raw = r##"raw "string" with #"delimiters"#"##;
+    "        "
+    "const"  keyword.declaration.tulia
+    " raw "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "r"  string.quoted.double.raw.tulia storage.type.string.tulia
+    "##\""  string.quoted.double.raw.tulia punctuation.definition.string.begin.tulia
+    "raw \"string\" with #\"delimiters\"#"  string.quoted.double.raw.tulia
+    "\"##"  string.quoted.double.raw.tulia punctuation.definition.string.end.tulia
+    ";"  punctuation.semi.tulia
+        const bytes = b"\x7FELF\0";
+    "        "
+    "const"  keyword.declaration.tulia
+    " bytes "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "b"  string.quoted.double.byte.tulia storage.type.string.tulia
+    "\""  string.quoted.double.byte.tulia punctuation.definition.string.begin.tulia
+    "\\x7F"  string.quoted.double.byte.tulia constant.character.escape.tulia
+    "ELF"  string.quoted.double.byte.tulia
+    "\\0"  string.quoted.double.byte.tulia constant.character.escape.tulia
+    "\""  string.quoted.double.byte.tulia punctuation.definition.string.end.tulia
+    ";"  punctuation.semi.tulia
+        var total: i64 = 0;
+    "        "
+    "var"  keyword.declaration.tulia
+    " total"
+    ":"  punctuation.separator.colon.tulia
+    " "
+    "i64"  storage.type.numeric.tulia
+    " "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "0"  constant.numeric.integer.decimal.tulia
+    ";"  punctuation.semi.tulia
+
+    ""
+        for i <- (0..10).by(2) {
+    "        "
+    "for"  keyword.control.tulia
+    " i "
+    "<-"  keyword.operator.arrow.tulia
+    " "
+    "("  punctuation.brackets.round.tulia
+    "0"  constant.numeric.integer.decimal.tulia
+    ".."  keyword.operator.range.tulia
+    "10"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    "."  punctuation.accessor.tulia
+    "by"  keyword.control.tulia
+    "("  punctuation.brackets.round.tulia
+    "2"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+            total += i;
+    "            total "
+    "+="  keyword.operator.assignment.tulia
+    " i"
+    ";"  punctuation.semi.tulia
+        } then {
+    "        "
+    "}"  punctuation.brackets.curly.tulia
+    " "
+    "then"  keyword.control.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+            println(f"done: {total:04x}, nested={f"inner {Point.{ x: 1, y: 2 }.x}"}");
+    "            "
+    "println"  support.function.builtin.tulia
+    "("  punctuation.brackets.round.tulia
+    "f"  string.interpolated.tulia storage.type.string.tulia
+    "\""  string.interpolated.tulia punctuation.definition.string.begin.tulia
+    "done: "  string.interpolated.tulia
+    "{"  string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.begin.tulia
+    "total"  string.interpolated.tulia meta.interpolation.tulia
+    ":04x"  string.interpolated.tulia meta.interpolation.tulia constant.other.placeholder.tulia
+    "}"  string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.end.tulia
+    ", nested="  string.interpolated.tulia
+    "{"  string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.begin.tulia
+    "f"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia storage.type.string.tulia
+    "\""  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia punctuation.definition.string.begin.tulia
+    "inner "  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia
+    "{"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.begin.tulia
+    "Point"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia entity.name.type.tulia
+    ".{"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.brackets.curly.tulia
+    " x"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    ":"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.separator.colon.tulia
+    " "  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    "1"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia constant.numeric.integer.decimal.tulia
+    ","  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.separator.comma.tulia
+    " y"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    ":"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.separator.colon.tulia
+    " "  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    "2"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia constant.numeric.integer.decimal.tulia
+    " "  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    "}"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.brackets.curly.tulia
+    "."  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.accessor.tulia
+    "x"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia
+    "}"  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.end.tulia
+    "\""  string.interpolated.tulia meta.interpolation.tulia string.interpolated.tulia punctuation.definition.string.end.tulia
+    "}"  string.interpolated.tulia meta.interpolation.tulia punctuation.section.interpolation.end.tulia
+    "\""  string.interpolated.tulia punctuation.definition.string.end.tulia
+    ")"  punctuation.brackets.round.tulia
+    ";"  punctuation.semi.tulia
+        } finally {
+    "        "
+    "}"  punctuation.brackets.curly.tulia
+    " "
+    "finally"  keyword.control.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+            const pair = (10, (20, 30));
+    "            "
+    "const"  keyword.declaration.tulia
+    " pair "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "("  punctuation.brackets.round.tulia
+    "10"  constant.numeric.integer.decimal.tulia
+    ","  punctuation.separator.comma.tulia
+    " "
+    "("  punctuation.brackets.round.tulia
+    "20"  constant.numeric.integer.decimal.tulia
+    ","  punctuation.separator.comma.tulia
+    " "
+    "30"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    ")"  punctuation.brackets.round.tulia
+    ";"  punctuation.semi.tulia
+            const leaf = pair.1.0;
+    "            "
+    "const"  keyword.declaration.tulia
+    " leaf "
+    "="  keyword.operator.assignment.tulia
+    " pair"
+    "."  punctuation.accessor.tulia
+    "1"  constant.numeric.integer.tuple-index.tulia
+    "."  punctuation.accessor.tulia
+    "0"  constant.numeric.integer.tuple-index.tulia
+    ";"  punctuation.semi.tulia
+            assert(leaf == 20);
+    "            "
+    "assert"  support.function.builtin.tulia
+    "("  punctuation.brackets.round.tulia
+    "leaf "
+    "=="  keyword.operator.comparison.tulia
+    " "
+    "20"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    ";"  punctuation.semi.tulia
+        }
+    "        "
+    "}"  punctuation.brackets.curly.tulia
+
+    ""
+        select {
+    "        "
+    "select"  keyword.control.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+            const msg <- ch {
+    "            "
+    "const"  keyword.declaration.tulia
+    " msg "
+    "<-"  keyword.operator.arrow.tulia
+    " ch "
+    "{"  punctuation.brackets.curly.tulia
+                return Some(String.from_str@(region: r)(raw));
+    "                "
+    "return"  keyword.control.tulia
+    " "
+    "Some"  constant.language.enum-variant.tulia
+    "("  punctuation.brackets.round.tulia
+    "String"  support.type.tulia
+    "."  punctuation.accessor.tulia
+    "from_str"  entity.name.function.call.tulia
+    "@"  meta.call-option.tulia punctuation.definition.call-option.tulia
+    "("  meta.call-option.tulia punctuation.brackets.round.tulia
+    "region"  meta.call-option.tulia keyword.other.tulia
+    ":"  meta.call-option.tulia punctuation.separator.colon.tulia
+    " r"  meta.call-option.tulia
+    ")"  meta.call-option.tulia punctuation.brackets.round.tulia
+    "("  punctuation.brackets.round.tulia
+    "raw"
+    ")"  punctuation.brackets.round.tulia
+    ")"  punctuation.brackets.round.tulia
+    ";"  punctuation.semi.tulia
+            }
+    "            "
+    "}"  punctuation.brackets.curly.tulia
+            after timeout_ms {
+    "            "
+    "after"  keyword.control.tulia
+    " timeout_ms "
+    "{"  punctuation.brackets.curly.tulia
+                return None;
+    "                "
+    "return"  keyword.control.tulia
+    " "
+    "None"  constant.language.enum-variant.tulia
+    ";"  punctuation.semi.tulia
+            }
+    "            "
+    "}"  punctuation.brackets.curly.tulia
+        }
+    "        "
+    "}"  punctuation.brackets.curly.tulia
+    }
+    "    "
+    "}"  punctuation.brackets.curly.tulia
+}
+    "}"  punctuation.brackets.curly.tulia
+
+    ""
+@[test]
+    "@"  meta.attribute.tulia punctuation.definition.attribute.tulia
+    "["  meta.attribute.tulia punctuation.brackets.attribute.tulia
+    "test"  meta.attribute.tulia entity.other.attribute-name.tulia
+    "]"  meta.attribute.tulia punctuation.brackets.attribute.tulia
+@[traps("RT0013")]
+    "@"  meta.attribute.tulia punctuation.definition.attribute.tulia
+    "["  meta.attribute.tulia punctuation.brackets.attribute.tulia
+    "traps"  meta.attribute.tulia entity.other.attribute-name.tulia
+    "("  meta.attribute.tulia punctuation.brackets.round.tulia
+    "\""  meta.attribute.tulia string.quoted.double.tulia punctuation.definition.string.begin.tulia
+    "RT0013"  meta.attribute.tulia string.quoted.double.tulia
+    "\""  meta.attribute.tulia string.quoted.double.tulia punctuation.definition.string.end.tulia
+    ")"  meta.attribute.tulia punctuation.brackets.round.tulia
+    "]"  meta.attribute.tulia punctuation.brackets.attribute.tulia
+fun test_contextual_identifiers() {
+    "fun"  keyword.declaration.function.tulia
+    " "
+    "test_contextual_identifiers"  entity.name.function.tulia
+    "("  punctuation.brackets.round.tulia
+    ")"  punctuation.brackets.round.tulia
+    " "
+    "{"  punctuation.brackets.curly.tulia
+    const select = 1;
+    "    "
+    "const"  keyword.declaration.tulia
+    " select "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "1"  constant.numeric.integer.decimal.tulia
+    ";"  punctuation.semi.tulia
+    const after = 2;
+    "    "
+    "const"  keyword.declaration.tulia
+    " after "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "2"  constant.numeric.integer.decimal.tulia
+    ";"  punctuation.semi.tulia
+    const from = 3;
+    "    "
+    "const"  keyword.declaration.tulia
+    " from "
+    "="  keyword.operator.assignment.tulia
+    " "
+    "3"  constant.numeric.integer.decimal.tulia
+    ";"  punctuation.semi.tulia
+    const borrow = select + after + from;
+    "    "
+    "const"  keyword.declaration.tulia
+    " borrow "
+    "="  keyword.operator.assignment.tulia
+    " select "
+    "+"  keyword.operator.arithmetic.tulia
+    " after "
+    "+"  keyword.operator.arithmetic.tulia
+    " from"
+    ";"  punctuation.semi.tulia
+    assert(borrow == 6);
+    "    "
+    "assert"  support.function.builtin.tulia
+    "("  punctuation.brackets.round.tulia
+    "borrow "
+    "=="  keyword.operator.comparison.tulia
+    " "
+    "6"  constant.numeric.integer.decimal.tulia
+    ")"  punctuation.brackets.round.tulia
+    ";"  punctuation.semi.tulia
+}
+    "}"  punctuation.brackets.curly.tulia
+
+    ""

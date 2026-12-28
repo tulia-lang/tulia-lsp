@@ -1,3 +1,5 @@
+# Programs that packages would run while they are installed. None is needed: they build
+# parts for signing and for storing passwords, and we do neither.
 allowBuilds:
-  '@vscode/vsce-sign': set this to true or false
-  keytar: set this to true or false
+  '@vscode/vsce-sign': false
+  keytar: false

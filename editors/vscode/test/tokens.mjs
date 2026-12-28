@@ -1,88 +1,9 @@
 #!/usr/bin/env node
+// Tokens of the fixtures get the scopes that colour themes know.
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const require = createRequire(import.meta.url);
-const vsctm = require("vscode-textmate");
-const oniguruma = require("vscode-oniguruma");
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const extRoot = resolve(__dirname, "..");
-
-const wasmBin = readFileSync(
-  require.resolve("vscode-oniguruma/release/onig.wasm")
-).buffer;
-
-await oniguruma.loadWASM(wasmBin);
-
-const tuliaGrammarRaw = readFileSync(
-  resolve(extRoot, "syntaxes/tulia.tmLanguage.json"),
-  "utf8"
-);
-const mdInjectionRaw = readFileSync(
-  resolve(extRoot, "syntaxes/tulia-markdown-injection.tmLanguage.json"),
-  "utf8"
-);
-
-// Minimal host markdown grammar so we can test the injection selector end-to-end.
-const minimalMarkdownGrammar = JSON.stringify({
-  scopeName: "text.html.markdown",
-  patterns: [{ match: ".+", name: "markup.raw.markdown" }]
-});
-
-const registry = new vsctm.Registry({
-  onigLib: Promise.resolve({
-    createOnigScanner: (sources) => new oniguruma.OnigScanner(sources),
-    createOnigString: (str) => new oniguruma.OnigString(str)
-  }),
-  getInjections: (scopeName) => {
-    if (scopeName === "text.html.markdown") {
-      return ["markdown.tulia.codeblock"];
-    }
-    return undefined;
-  },
-  loadGrammar: async (scopeName) => {
-    if (scopeName === "source.tulia") {
-      return vsctm.parseRawGrammar(tuliaGrammarRaw, "tulia.tmLanguage.json");
-    }
-    if (scopeName === "markdown.tulia.codeblock") {
-      return vsctm.parseRawGrammar(
-        mdInjectionRaw,
-        "tulia-markdown-injection.tmLanguage.json"
-      );
-    }
-    if (scopeName === "text.html.markdown") {
-      return vsctm.parseRawGrammar(
-        minimalMarkdownGrammar,
-        "markdown.tmLanguage.json"
-      );
-    }
-    return null;
-  }
-});
-
-function tokenizeLines(grammar, text) {
-  let ruleStack = vsctm.INITIAL;
-  const lines = text.split(/\r?\n/);
-  const result = [];
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const r = grammar.tokenizeLine(line, ruleStack);
-    ruleStack = r.ruleStack;
-    result.push({
-      lineNo: i + 1,
-      line,
-      tokens: r.tokens.map((t) => ({
-        text: line.slice(t.startIndex, t.endIndex),
-        scopes: t.scopes
-      }))
-    });
-  }
-  return { lines: result, finalStack: ruleStack };
-}
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { registry, tokenizeLines } from "./lib/grammar.mjs";
 
 function findToken(tokenizedLine, needle) {
   const tok =
@@ -119,7 +40,7 @@ assert.ok(tuliaGrammar, "Failed to load source.tulia grammar");
 
 // 1. Edge cases fixture assertions
 const edgeText = readFileSync(
-  resolve(__dirname, "fixtures/edge_cases.tul"),
+  resolve(import.meta.dirname, "fixtures/edge_cases.tul"),
   "utf8"
 );
 const edge = tokenizeLines(tuliaGrammar, edgeText);
@@ -184,7 +105,7 @@ console.log("PASS: edge_cases.tul assertions");
 const mdGrammar = await registry.loadGrammar("text.html.markdown");
 assert.ok(mdGrammar, "Failed to load text.html.markdown grammar");
 const mdText = readFileSync(
-  resolve(__dirname, "fixtures/markdown_sample.md"),
+  resolve(import.meta.dirname, "fixtures/markdown_sample.md"),
   "utf8"
 );
 const md = tokenizeLines(mdGrammar, mdText);
@@ -200,45 +121,18 @@ assertHasScope(mdLine("const bad = ;"), "const", "keyword.declaration.tulia");
 
 console.log("PASS: markdown_sample.md injection assertions");
 
-// 3. Optional std/ smoke test when TULIA_REPO or --tulia-dir is provided
-const argIdx = process.argv.indexOf("--tulia-dir");
-const tuliaRepo =
-  argIdx !== -1 ? process.argv[argIdx + 1] : process.env.TULIA_REPO;
-
-function walkTulFiles(dir, out = []) {
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) walkTulFiles(full, out);
-    else if (entry.endsWith(".tul")) out.push(full);
-  }
-  return out;
-}
-
-if (tuliaRepo && existsSync(join(tuliaRepo, "std"))) {
-  const stdFiles = walkTulFiles(join(tuliaRepo, "std"));
-  const badEndScopes = [
-    "comment.block.tulia",
-    "comment.block.documentation.tulia",
-    "string.quoted.double.tulia",
-    "string.quoted.double.raw.tulia",
-    "string.quoted.double.byte.tulia",
-    "string.interpolated.tulia",
-    "meta.interpolation.tulia"
-  ];
-  for (const file of stdFiles) {
-    const content = readFileSync(file, "utf8");
-    const res = tokenizeLines(tuliaGrammar, content + "\n// eof-probe");
-    const probeLine = res.lines[res.lines.length - 1];
-    const probeTok = probeLine.tokens[0];
-    for (const bad of badEndScopes) {
-      assert.ok(
-        !probeTok.scopes.includes(bad),
-        `Unclosed scope "${bad}" at EOF in ${file}. Scopes: ${probeTok.scopes.join(", ")}`
-      );
-    }
-  }
-  console.log(`PASS: smoke-tokenized ${stdFiles.length} std/*.tul files with 0 unclosed scopes`);
+// 3. All scopes of the showcase, so that a review shows each change
+const showcase = tokenizeLines(tuliaGrammar, readFileSync(resolve(import.meta.dirname, "fixtures/showcase.tul"), "utf8"));
+const listing = showcase.lines
+  .map(({ line, tokens }) =>
+    [line, ...tokens.map(({ text, scopes }) => `    ${JSON.stringify(text)}  ${scopes.slice(1).join(" ")}`.trimEnd())].join("\n")
+  )
+  .join("\n");
+const stored = resolve(import.meta.dirname, "fixtures/showcase.scopes.txt");
+if (process.argv.includes("--update")) {
+  writeFileSync(stored, listing + "\n");
+  console.log("Wrote fixtures/showcase.scopes.txt; read its difference before you commit it");
 } else {
-  console.log("INFO: set TULIA_REPO=<path> to run std/ smoke tokenization");
+  assert.equal(listing + "\n", readFileSync(stored, "utf8"), "other scopes than in fixtures/showcase.scopes.txt; if that is right, run `pnpm test --update`");
+  console.log("PASS: showcase.tul has the stored scopes");
 }

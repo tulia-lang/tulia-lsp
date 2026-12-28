@@ -1,0 +1,4 @@
+# Rules for Markdown: https://github.com/DavidAnson/markdownlint
+config:
+  # A paragraph is one line, however long, so that a change shows only what changed
+  MD013: false

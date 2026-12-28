@@ -2,6 +2,8 @@
 
 Editor support and language tooling for the [Tulia](https://github.com/tulia-lang/Tulia) programming language (`.tul`).
 
+**There is no language server yet.** Today this repository has an extension for VS Code and editors like it: colours, snippets and icons. Going to a definition, errors while you type, and completion come later, and will be here.
+
 ## Layout
 
 - `editors/vscode/` — VS Code / Antigravity IDE extension providing:
@@ -12,14 +14,15 @@ Editor support and language tooling for the [Tulia](https://github.com/tulia-lan
   - Warm geometric bird-motif light/dark `.tul` file icons (`icons/tulia-{light,dark}.svg`)
   - JSON Schema for `tulia.toml` manifests (`schemas/tulia.toml.schema.json`)
 
+## Version
+
+The first two numbers of a version are those of the Tulia that it is for. The file `TULIA_VERSION` names the exact state that the checks use.
+
 ## Development
 
 ```bash
-cd editors/vscode
-pnpm install
-pnpm run build        # Regenerate syntaxes/tulia.tmLanguage.json from src/tokens.json
-pnpm test             # Run vscode-textmate token scope assertions
-pnpm run sync-check   # Verify grammar coverage against TuliaLexer.g4 (set TULIA_REPO)
-pnpm run preview      # Render Shiki dark-plus & light-plus HTML + PNG previews
-pnpm run package      # Build tulia-*.vsix
+mise trust && mise trust editors/vscode && mise install
+mise run ci     # everything that GitHub runs
 ```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains where things are and how to change them.
