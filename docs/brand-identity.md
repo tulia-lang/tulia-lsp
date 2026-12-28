@@ -65,7 +65,8 @@ The Tulia mark balances **comforting organic roundness** with **clean, straight,
 | **Extension / Marketplace Icon** | `editors/vscode/icons/tulia-icon.png` (256×256) | VS Code / Antigravity extension listing |
 | **Dark File Icon** | `editors/vscode/icons/tulia-dark.svg` | `.tul` files in dark editor themes |
 | **Light File Icon** | `editors/vscode/icons/tulia-light.svg` | `.tul` files in light editor themes |
-| **GitHub Org Avatar** | 1024×1024 PNG on `#17140F` | `tulia-lang` organization profile |
+| **GitHub Org Avatar** | [`docs/brand/tulia-avatar.png`](brand/tulia-avatar.png) (1024×1024, on `#17140F`) | `tulia-lang` organization profile |
+| **Bird Without Background** | [`docs/brand/tulia-bird.png`](brand/tulia-bird.png) (740×740, transparent) | Documents, slides and pages with a background of their own |
 
 ### Clear Space & Sizing
 
