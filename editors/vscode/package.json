@@ -2,7 +2,7 @@
   "name": "tulia",
   "displayName": "Tulia Language",
   "description": "Syntax highlighting, snippets, icons, and manifest schema for the Tulia programming language (.tul).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "tulia-lang",
   "license": "MIT",
   "icon": "icons/tulia-icon.png",

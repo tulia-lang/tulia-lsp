@@ -46,7 +46,8 @@ assert.ok(examples > 0, "the documentation of Tulia has no example of tulia.toml
 
 const name = '[package]\nname = "shop"\n';
 accepts(
-  `${name}entry = "app/main.tul"
+  `${name}tulia = "0.1"
+entry = "app/main.tul"
 [paths]
 roots = ["lib", "vendor"]
 [cache]
@@ -67,10 +68,14 @@ acme = "0.4.1"
   "a manifest with every setting"
 );
 
+accepts(`${name}tulia = "0.1.2"\n`, "a release with a patch number");
+
 const wrong = {
   "no name": "[package]\n",
   "no package": '[cache]\ndir = "x"\n',
   "an unknown section": `${name}[bild]\n`,
+  "`edition`, which Tulia refuses": `${name}edition = "2026"\n`,
+  "a version that is no release": `${name}tulia = ">=0.1"\n`,
   "an unknown setting": `${name}[build]\nopt = 1\n`,
   "a level that does not exist": `${name}[build]\nopt-level = 4\n`,
   "a level as text": `${name}[build]\nopt-level = "3"\n`,
